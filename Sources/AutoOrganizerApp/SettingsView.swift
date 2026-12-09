@@ -138,6 +138,7 @@ struct SettingsView: View {
                 }
                 Toggle("Dry run (read and decide, never press Download)", isOn: $draft.quark.dryRun)
                 Toggle("Save a screenshot of each step", isOn: $draft.quark.saveAuditScreenshots)
+                Toggle("Close Quark pop-ups (update notices, promotions) before each step", isOn: $draft.quark.dismissPopups)
                 DisclosureGroup("On-screen labels") {
                     LabelsField(title: "Home", labels: $draft.quark.homeLabels)
                     LabelsField(title: "Refresh", labels: $draft.quark.refreshLabels)
@@ -145,6 +146,8 @@ struct SettingsView: View {
                     LabelsField(title: "Confirm dialog", labels: $draft.quark.confirmLabels)
                     LabelsField(title: "Transfers", labels: $draft.quark.transferLabels)
                     LabelsField(title: "Empty folder", labels: $draft.quark.emptyStateLabels)
+                    LabelsField(title: "Pop-up close buttons", labels: $draft.quark.popupCloseLabels)
+                    LabelsField(title: "Pop-up “don't show again”", labels: $draft.quark.popupDontShowLabels)
                 }
                 HStack {
                     Button("Request Accessibility access") { _ = QuarkDriver.isTrusted(prompt: true) }

@@ -65,6 +65,13 @@ public struct QuarkConfig: Codable, Sendable, Hashable {
     public var confirmLabels: [String] = ["确定", "开始下载", "下载"]
     public var transferLabels: [String] = ["传输", "传输列表", "下载中"]
     public var emptyStateLabels: [String] = ["暂无文件", "没有文件", "文件夹为空", "空文件夹", "到空白处上传文件"]
+    /// Close Quark pop-ups (share-updated notices, promotions, tips) before each step.
+    public var dismissPopups: Bool = true
+    /// Buttons that close a pop-up. Only these (or a small icon in the pop-up's top-right corner) are pressed.
+    public var popupCloseLabels: [String] = ["关闭", "取消", "我知道了", "知道了", "以后再说", "下次再说", "稍后", "暂不", "跳过",
+                                             "不了", "残忍拒绝", "忽略", "×", "✕", "╳", "Close", "Cancel", "Not now", "Later"]
+    /// "Don't show again" checkboxes ticked before closing, so the same pop-up stays away.
+    public var popupDontShowLabels: [String] = ["不再提示", "不再显示", "不再弹出", "今日不再", "以后不再"]
     /// Read and decide only; never press Download. Use for the first runs on a new Quark version.
     public var dryRun: Bool = true
     /// Save a window screenshot at each step (needs Screen Recording permission).
@@ -268,7 +275,7 @@ extension ScheduleConfig {
 extension QuarkConfig {
     enum CodingKeys: String, CodingKey {
         case appPath, shareFolderName, downloadSourceID, homeLabels, rootLabels, refreshLabels, downloadLabels, confirmLabels
-        case transferLabels, emptyStateLabels, dryRun, saveAuditScreenshots
+        case transferLabels, emptyStateLabels, dryRun, saveAuditScreenshots, dismissPopups, popupCloseLabels, popupDontShowLabels
     }
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self); let d = QuarkConfig()
@@ -279,6 +286,9 @@ extension QuarkConfig {
         confirmLabels = c.value(.confirmLabels, d.confirmLabels); transferLabels = c.value(.transferLabels, d.transferLabels)
         emptyStateLabels = c.value(.emptyStateLabels, d.emptyStateLabels); dryRun = c.value(.dryRun, d.dryRun)
         saveAuditScreenshots = c.value(.saveAuditScreenshots, d.saveAuditScreenshots)
+        dismissPopups = c.value(.dismissPopups, d.dismissPopups)
+        popupCloseLabels = c.value(.popupCloseLabels, d.popupCloseLabels)
+        popupDontShowLabels = c.value(.popupDontShowLabels, d.popupDontShowLabels)
     }
 }
 

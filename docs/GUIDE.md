@@ -114,6 +114,11 @@ How the Quark check behaves:
   badge for something already downloaded or organized is marked *Needs attention*, not downloaded again.
 - **It only downloads whole folders,** or loose video files sitting directly at the share root.
 - **It never deletes anything in Quark.** The cloud originals stay.
+- **It closes Quark pop-ups first.** Before each step it looks for pop-up windows and dialogs (share-updated
+  notices, promotions, tips), ticks “不再提示” if offered, and presses only a close-type button (关闭, 我知道了,
+  以后再说, ×…) or the small icon in the pop-up's top-right corner. It never presses buttons like 立即开通, 查看
+  or 下载. The labels are editable under Settings → Quark → On-screen labels, and it can be switched off.
+  To get fewer pop-ups in the first place, turn off Quark's own notifications (see the setup guide).
 
 ### Download memory (Quark)
 

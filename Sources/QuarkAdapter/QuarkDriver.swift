@@ -63,7 +63,11 @@ public final class QuarkDriver: @unchecked Sendable {
         app.set("AXEnhancedUserInterface", kCFBooleanTrue)
         self.app = app
         for _ in 0..<20 {
-            if let w = mainWindow(), w.frame != nil, !w.descendants(maxNodes: 50).isEmpty { await capture("acquired"); return w }
+            if let w = mainWindow(), w.frame != nil, !w.descendants(maxNodes: 50).isEmpty {
+                await dismissPopups()
+                await capture("acquired")
+                return mainWindow() ?? w
+            }
             await sleep(0.5)
         }
         throw QuarkError.noWindow
@@ -72,7 +76,67 @@ public final class QuarkDriver: @unchecked Sendable {
     func mainWindow() -> AXElement? {
         guard let app else { return nil }
         let windows = app.windows
+        // The largest window is Quark's main interface; a pop-up window may be the one macOS marks as main.
+        if let i = PopupRules.mainWindowIndex(frames: windows.map(\.frame)) { return windows[i] }
         return windows.first { $0.string(kAXMainAttribute) == "1" } ?? windows.first
+    }
+
+    // MARK: Pop-ups
+
+    /// Close Quark pop-ups that would cover the main window: separate pop-up windows and dialogs inside the
+    /// main window ("share updated" notices, promotions, tips). Only close-type controls are pressed
+    /// (see PopupRules). Never called between pressing Download and confirming it.
+    func dismissPopups() async {
+        guard config.dismissPopups, let app else { return }
+        for _ in 0..<4 {
+            guard let main = mainWindow() else { return }
+            var closed = false
+            for w in app.windows where w != main {
+                guard let f = w.frame, PopupRules.isPopupSized(f) else { continue }   // tooltips and menus
+                if await closePopup(w, frame: f, isWindow: true) { closed = true }
+            }
+            let dialogs = main.descendants(maxNodes: 6000).filter { PopupRules.isDialog(role: $0.role, subrole: $0.subrole) }
+            for d in dialogs {
+                guard let f = d.frame, f.width > 40, f.height > 40 else { continue }
+                if await closePopup(d, frame: f, isWindow: false) { closed = true }
+            }
+            guard closed else { return }
+            await sleep(0.8)
+        }
+    }
+
+    /// Close one pop-up. Returns true if something was pressed.
+    func closePopup(_ popup: AXElement, frame: CGRect, isWindow: Bool) async -> Bool {
+        let inside = popup.descendants(maxNodes: 1500, maxDepth: 25)
+        let text = inside.flatMap(\.labels).prefix(6).joined(separator: " ").prefix(80)
+        // Tick "don't show again" first, so the same pop-up stays away.
+        for el in inside where el.role == kAXCheckBoxRole as String && el.isChecked != true
+            && PopupRules.isDontShowAgain(labels: el.labels + (el.parent.map { texts(in: $0) } ?? []), dontShowLabels: config.popupDontShowLabels) {
+            if el.press() { log("Ticked “don't show again” on a Quark pop-up") }
+        }
+        let pressable: Set<String> = [kAXButtonRole as String, "AXLink", kAXStaticTextRole as String, kAXImageRole as String]
+        var target = inside.first { pressable.contains($0.role) && PopupRules.isCloseControl(labels: $0.labels, closeLabels: config.popupCloseLabels) }
+        if target == nil, isWindow, let close = popup.raw(kAXCloseButtonAttribute as String) {
+            target = AXElement(close as! AXUIElement)
+        }
+        if target == nil {
+            target = inside.first { $0.role == kAXButtonRole as String && $0.labels.isEmpty && $0.frame.map { PopupRules.isCornerCloseIcon(button: $0, popup: frame) } == true }
+        }
+        if let target {
+            log("Closing a Quark pop-up (“\(text)”) with \(target.labels.first.map { "“\($0)”" } ?? "its close button")")
+            await activate(target)
+            await capture("popup-closed")
+            return true
+        }
+        if isWindow {
+            // Last resort for a separate pop-up window: Escape, sent to Quark only.
+            log("Quark pop-up (“\(text)”) has no close button; sending Escape")
+            for down in [true, false] { CGEvent(keyboardEventSource: nil, virtualKey: 0x35, keyDown: down)?.postToPid(pid) }
+            await sleep(0.5)
+            return true
+        }
+        log("A Quark dialog is open (“\(text)”) but has no close button the app may press; leaving it")
+        return false
     }
 
     func window() throws -> AXElement {
@@ -148,6 +212,7 @@ public final class QuarkDriver: @unchecked Sendable {
     // MARK: Step 2 — Home → 来自：分享
 
     public func openShareFolder() async throws {
+        await dismissPopups()
         if let home = try find(config.homeLabels, exact: true).first {
             await activate(home)
             log("Opened Home")
@@ -288,6 +353,7 @@ public final class QuarkDriver: @unchecked Sendable {
     // MARK: Step 3 — explicit refresh
 
     public func refresh() async throws {
+        await dismissPopups()
         let labelled = try find(config.refreshLabels).filter { $0.role == kAXButtonRole as String }
         // Quark's toolbar icons carry no label; their names only appear as hover tooltips.
         // Only unlabeled buttons on the same toolbar row as 上传文件 are hovered.
@@ -406,6 +472,7 @@ public final class QuarkDriver: @unchecked Sendable {
 
     /// Read the whole listing, scrolling through virtualized lists. Requires two identical stable reads.
     public func readListing() async throws -> [QuarkRow] {
+        await dismissPopups()
         var collected: [String: QuarkRow] = [:]
         var order: [String] = []
         func absorb(_ rows: [VisibleRow]) -> Int {
@@ -445,6 +512,7 @@ public final class QuarkDriver: @unchecked Sendable {
     /// From the 来自：分享 listing: open the named subfolder, read every row in it, and return to the listing.
     /// Read-only: nothing is ticked or downloaded.
     public func readSubfolder(_ name: String) async throws -> [QuarkRow] {
+        await dismissPopups()
         let key = QuarkNames.key(name)
         guard let area = try listArea(), let f = area.frame else { throw QuarkError.step("No file list visible.") }
         var target: VisibleRow?
@@ -528,6 +596,7 @@ public final class QuarkDriver: @unchecked Sendable {
 
     /// Tick exactly the named rows and confirm nothing else is ticked. Never presses Download.
     public func selectRows(_ names: [String]) async throws -> (selected: [String], remaining: Set<String>) {
+        await dismissPopups()
         var remaining = Set(names)
         var selected: [String] = []
         let area = try listArea()
