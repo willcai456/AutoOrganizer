@@ -1,0 +1,54 @@
+{
+  "sources": {
+    "quark": [
+      "The.Dark.Knight.2008.1080p.BluRay.x264/The.Dark.Knight.2008.1080p.BluRay.x264.mkv",
+      "The.Dark.Knight.2008.1080p.BluRay.x264/The.Dark.Knight.2008.1080p.BluRay.x264.srt",
+      "黑色骑手 (2008)/黑色骑手 (2008).mkv",
+      "黑暗骑士 (2008)/黑暗骑士.The.Dark.Knight.2008.2160p.mkv",
+      "流浪地球2 (2023)/流浪地球2.The.Wandering.Earth.II.2023.国语.mkv",
+      "Inception.2010.mkv",
+      "The.Bear.S02E04.1080p.mkv",
+      "The.Bear.S02E05.1080p.mkv",
+      "The.Bear.S02E05.1080p.chs.srt",
+      "繁花/第01集.mp4",
+      "繁花/第02集.mp4",
+      "漫长的季节/01.mp4",
+      "漫长的季节/02.mp4",
+      "漫长的季节/03.mp4",
+      "Severance/Season 1/Severance.S01E01.mkv",
+      "Severance/Season 1/Severance.S01E02.mkv",
+      "Severance/Season 2/Severance.S02E01.mkv",
+      "Season 2/Shogun.S02E01.mkv",
+      "Season 2/Shogun.S02E02.mkv",
+      "Downloading Movie (2024)/Downloading Movie (2024).mkv.qkdownloading",
+      "Downloading Movie (2024)/poster.jpg",
+      "Partial Show/Partial.Show.S01E01.mkv",
+      "Partial Show/Partial.Show.S01E02.mkv.qkdownloading",
+      "Not Media/readme.txt",
+      ".hidden/Secret.2020.mkv",
+      "Kids Show/Kids.Show.S01E01.mkv"
+    ],
+    "baidu-manual": [
+      "The.Bear.S02E06.mkv",
+      "Parasite 2019 1080p 韩语原声/Parasite.2019.1080p.mkv",
+      "千与千寻 (2001)/千与千寻.Spirited.Away.2001.儿童电影.mkv",
+      "Movie Cuts (2015)/Movie.Cuts.2015.2160p.mkv",
+      "Movie Cuts (2015)/Movie.Cuts.2015.1080p.mkv"
+    ]
+  },
+  "library": {
+    "foreign-movies": [
+      "Inception (2010)/Inception (2010).mkv"
+    ],
+    "chinese-movies": [
+      "让子弹飞 (2010)/让子弹飞 (2010).mkv"
+    ],
+    "foreign-tv": [
+      "The Bear/Season 02/The Bear S02E04.mkv",
+      "The Bear (2022)/Season 01/The Bear S01E01.mkv"
+    ],
+    "chinese-tv": [],
+    "kids-movies": [],
+    "kids-tv": []
+  }
+}

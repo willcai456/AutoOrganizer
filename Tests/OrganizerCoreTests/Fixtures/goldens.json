@@ -1,0 +1,501 @@
+{
+  "clean_titles": {
+    "  Many   Spaces  ": "Many Spaces",
+    "Dune 2160p HDR": "Dune",
+    "Frieren [1080p WEB-DL]": "Frieren",
+    "My.Show.x265.10bit": "My Show",
+    "Show_Name - ": "Show Name",
+    "The.Bear": "The Bear",
+    "Title-": "Title"
+  },
+  "episode_numbers": {
+    "01": 1,
+    "12-final": 12,
+    "7.mkv": 7,
+    "E03": 3,
+    "Episode 06": 6,
+    "Show S02E09": 9,
+    "abc": null,
+    "ep 4": 4,
+    "第5集": 5
+  },
+  "episodes": {
+    "Downloads/庆余年/第2季/第3集.mp4": null,
+    "Quark/01.mp4": null,
+    "Quark/Breaking_Bad_S05E16_Felina.mkv": null,
+    "Quark/Doctor.Who.2005.S01E01.mkv": [
+      "Doctor Who 2005",
+      1,
+      1
+    ],
+    "Quark/Severance.S01E01.HEVC.mkv": [
+      "Severance",
+      1,
+      1
+    ],
+    "Quark/Shogun - EP07 2160p.mkv": [
+      "Shogun",
+      1,
+      7
+    ],
+    "Quark/Shogun.E08v2.mkv": [
+      "Shogun",
+      1,
+      8
+    ],
+    "Quark/Show Name - Episode 3.mkv": [
+      "Show Name",
+      1,
+      3
+    ],
+    "Quark/Show S1 E2.mkv": [
+      "Show",
+      1,
+      2
+    ],
+    "Quark/The Bear 2x05 720p.mp4": [
+      "The Bear",
+      2,
+      5
+    ],
+    "Quark/The Dark Knight (2008).mkv": null,
+    "Quark/The.Bear.S02E04.1080p.WEB-DL.x264.mkv": [
+      "The Bear",
+      2,
+      4
+    ],
+    "Quark/[Group] Frieren S01E12 [1080p WEB-DL].mkv": [
+      "[Group] Frieren",
+      1,
+      12
+    ],
+    "Quark/漫长的季节/S01E05.mkv": null,
+    "Quark/漫长的季节/Season 1/S01E06.mkv": null,
+    "Quark/狂飙 EP1.mp4": [
+      "狂飙",
+      1,
+      1
+    ],
+    "Quark/繁花 第12集.mp4": [
+      "繁花",
+      1,
+      12
+    ],
+    "Quark/繁花 第1季 第03集.mp4": [
+      "繁花",
+      1,
+      3
+    ],
+    "Quark/繁花.12集.mp4": [
+      "繁花",
+      1,
+      12
+    ]
+  },
+  "movie_names": {
+    "Amélie.2001.1080p": {
+      "runs": [
+        [
+          "latin",
+          "Am lie"
+        ]
+      ],
+      "year": "2001"
+    },
+    "Inception (2010) [1080p]": {
+      "runs": [
+        [
+          "latin",
+          "Inception"
+        ]
+      ],
+      "year": "2010"
+    },
+    "No Year Movie WEBRip": {
+      "runs": [
+        [
+          "latin",
+          "No Year Movie"
+        ]
+      ],
+      "year": ""
+    },
+    "Parasite 2019 1080p 韩语原声": {
+      "runs": [
+        [
+          "latin",
+          "Parasite"
+        ]
+      ],
+      "year": "2019"
+    },
+    "The.Dark.Knight.2008.1080p.BluRay.x264": {
+      "runs": [
+        [
+          "latin",
+          "The Dark Knight"
+        ]
+      ],
+      "year": "2008"
+    },
+    "【霸王别姬】（1993）": {
+      "runs": [
+        [
+          "han",
+          "霸王别姬"
+        ]
+      ],
+      "year": "1993"
+    },
+    "千与千寻 Spirited Away 2001 儿童电影": {
+      "runs": [
+        [
+          "han",
+          "千与千寻"
+        ],
+        [
+          "latin",
+          "Spirited Away"
+        ]
+      ],
+      "year": "2001"
+    },
+    "流浪地球2 The Wandering Earth II 2023 4K 国语": {
+      "runs": [
+        [
+          "han",
+          "流浪地球"
+        ],
+        [
+          "latin",
+          "2 The Wandering Earth II"
+        ]
+      ],
+      "year": "2023"
+    },
+    "让子弹飞 (2010) 合集": {
+      "runs": [
+        [
+          "han",
+          "让子弹飞"
+        ]
+      ],
+      "year": "2010"
+    },
+    "黑暗骑士.The.Dark.Knight.2008.2160p.UHD": {
+      "runs": [
+        [
+          "han",
+          "黑暗骑士"
+        ],
+        [
+          "latin",
+          "The Dark Knight"
+        ]
+      ],
+      "year": "2008"
+    },
+    "黑色骑手 (2008)": {
+      "runs": [
+        [
+          "han",
+          "黑色骑手"
+        ]
+      ],
+      "year": "2008"
+    }
+  },
+  "queue": [
+    {
+      "episode_count": 0,
+      "guesses": [
+        {
+          "aliases": [
+            "Inception"
+          ],
+          "destination": "foreign-movies",
+          "destination_confidence": 96,
+          "name": "Inception (2010)",
+          "reason": "An exact title/year match exists in Foreign Movies. Title candidates come from the containing folder and video filenames; year agrees in the source names.",
+          "title_confidence": 84
+        }
+      ],
+      "name": "Inception.2010.mkv",
+      "path": "sources/quark/Inception.2010.mkv",
+      "paths": [],
+      "review_type": "movie"
+    },
+    {
+      "episode_count": 1,
+      "guesses": [
+        {
+          "destination": "kids-tv",
+          "destination_confidence": 82,
+          "name": "Kids Show",
+          "reason": "Episode filenames agree on this title.",
+          "title_confidence": 78
+        },
+        {
+          "destination": "kids-tv",
+          "destination_confidence": 82,
+          "name": "KidsShow",
+          "reason": "Same folder-name evidence with punctuation spacing normalized.",
+          "title_confidence": 63
+        }
+      ],
+      "name": "Kids Show",
+      "path": "sources/quark/Kids Show",
+      "paths": [],
+      "review_type": "tv"
+    },
+    {
+      "episode_count": 0,
+      "guesses": [
+        {
+          "aliases": [
+            "Movie Cuts"
+          ],
+          "destination": "foreign-movies",
+          "destination_confidence": 74,
+          "name": "Movie Cuts (2015)",
+          "reason": "Latin-script title alone does not prove movie language or origin; confirm the category. Title candidates come from the containing folder and video filenames; year agrees in the source names.",
+          "title_confidence": 94
+        }
+      ],
+      "name": "Movie Cuts (2015)",
+      "path": "sources/baidu-manual/Movie Cuts (2015)",
+      "paths": [],
+      "review_type": "movie"
+    },
+    {
+      "episode_count": 0,
+      "guesses": [
+        {
+          "aliases": [
+            "Parasite"
+          ],
+          "destination": "foreign-movies",
+          "destination_confidence": 88,
+          "name": "Parasite (2019)",
+          "reason": "Explicit non-Chinese original-audio wording in the source name. Title candidates come from the containing folder and video filenames; year agrees in the source names.",
+          "title_confidence": 94
+        }
+      ],
+      "name": "Parasite 2019 1080p 韩语原声",
+      "path": "sources/baidu-manual/Parasite 2019 1080p 韩语原声",
+      "paths": [],
+      "review_type": "movie"
+    },
+    {
+      "episode_count": 3,
+      "guesses": [
+        {
+          "destination": "foreign-tv",
+          "destination_confidence": 62,
+          "name": "Severance",
+          "reason": "Episode filenames agree on this title.",
+          "title_confidence": 78
+        }
+      ],
+      "name": "Severance",
+      "path": "sources/quark/Severance",
+      "paths": [],
+      "review_type": "tv"
+    },
+    {
+      "episode_count": 2,
+      "guesses": [
+        {
+          "destination": "foreign-tv",
+          "destination_confidence": 62,
+          "name": "Shogun",
+          "reason": "Episode filenames agree on this title.",
+          "title_confidence": 78
+        }
+      ],
+      "name": "Shogun",
+      "path": "sources/quark/Season 2",
+      "paths": [
+        "sources/quark/Season 2/Shogun.S02E01.mkv",
+        "sources/quark/Season 2/Shogun.S02E02.mkv"
+      ],
+      "review_type": "tv"
+    },
+    {
+      "episode_count": 1,
+      "guesses": [
+        {
+          "destination": "foreign-tv",
+          "destination_confidence": 62,
+          "name": "The Bear",
+          "reason": "Episode filenames agree on this title.",
+          "title_confidence": 78
+        },
+        {
+          "destination": "foreign-tv",
+          "destination_confidence": 62,
+          "name": "TheBear",
+          "reason": "Same folder-name evidence with punctuation spacing normalized.",
+          "title_confidence": 63
+        }
+      ],
+      "name": "The Bear",
+      "path": "sources/baidu-manual",
+      "paths": [
+        "sources/baidu-manual/The.Bear.S02E06.mkv"
+      ],
+      "review_type": "tv"
+    },
+    {
+      "episode_count": 0,
+      "guesses": [
+        {
+          "aliases": [
+            "The Dark Knight"
+          ],
+          "destination": "foreign-movies",
+          "destination_confidence": 74,
+          "name": "The Dark Knight (2008)",
+          "reason": "Latin-script title alone does not prove movie language or origin; confirm the category. Title candidates come from the containing folder and video filenames; year agrees in the source names.",
+          "title_confidence": 94
+        }
+      ],
+      "name": "The.Dark.Knight.2008.1080p.BluRay.x264",
+      "path": "sources/quark/The.Dark.Knight.2008.1080p.BluRay.x264",
+      "paths": [],
+      "review_type": "movie"
+    },
+    {
+      "episode_count": 0,
+      "guesses": [
+        {
+          "aliases": [
+            "Spirited Away",
+            "千与千寻"
+          ],
+          "destination": "kids-movies",
+          "destination_confidence": 92,
+          "name": "Spirited Away (2001)",
+          "reason": "Explicit kids/children wording in the source name. Chinese folder/title spelling also appears in the release name. Title candidates come from the containing folder and video filenames; year agrees in the source names.",
+          "title_confidence": 94
+        }
+      ],
+      "name": "千与千寻 (2001)",
+      "path": "sources/baidu-manual/千与千寻 (2001)",
+      "paths": [],
+      "review_type": "movie"
+    },
+    {
+      "episode_count": 0,
+      "guesses": [
+        {
+          "aliases": [
+            "2 The Wandering Earth II",
+            "流浪地球"
+          ],
+          "destination": "chinese-movies",
+          "destination_confidence": 88,
+          "name": "2 The Wandering Earth II (2023)",
+          "reason": "Explicit Chinese audio-language wording in the source name. Chinese folder/title spelling also appears in the release name. Title candidates come from the containing folder and video filenames; year agrees in the source names.",
+          "title_confidence": 94
+        }
+      ],
+      "name": "流浪地球2 (2023)",
+      "path": "sources/quark/流浪地球2 (2023)",
+      "paths": [],
+      "review_type": "movie"
+    },
+    {
+      "episode_count": 3,
+      "guesses": [
+        {
+          "destination": "chinese-tv",
+          "destination_confidence": 70,
+          "name": "漫长的季节",
+          "reason": "Taken from the containing show folder; the numeric episode filenames contain no title metadata.",
+          "title_confidence": 52
+        }
+      ],
+      "name": "漫长的季节",
+      "path": "sources/quark/漫长的季节",
+      "paths": [],
+      "review_type": "tv"
+    },
+    {
+      "episode_count": 0,
+      "guesses": [
+        {
+          "aliases": [
+            "01",
+            "02",
+            "繁花"
+          ],
+          "destination": "foreign-movies",
+          "destination_confidence": 72,
+          "name": "01",
+          "reason": "Bilingual title evidence found, but no embedded audio-language metadata confirms origin. Chinese folder/title spelling also appears in the release name. Title candidates come from the containing folder and video filenames; year is missing or inconsistent.",
+          "title_confidence": 68
+        }
+      ],
+      "name": "繁花",
+      "path": "sources/quark/繁花",
+      "paths": [],
+      "review_type": "movie"
+    },
+    {
+      "episode_count": 0,
+      "guesses": [
+        {
+          "aliases": [
+            "The Dark Knight",
+            "黑暗骑士"
+          ],
+          "destination": "foreign-movies",
+          "destination_confidence": 72,
+          "name": "The Dark Knight (2008)",
+          "reason": "Bilingual title evidence found, but no embedded audio-language metadata confirms origin. Chinese folder/title spelling also appears in the release name. Title candidates come from the containing folder and video filenames; year agrees in the source names.",
+          "title_confidence": 94
+        }
+      ],
+      "name": "黑暗骑士 (2008)",
+      "path": "sources/quark/黑暗骑士 (2008)",
+      "paths": [],
+      "review_type": "movie"
+    },
+    {
+      "episode_count": 0,
+      "guesses": [
+        {
+          "aliases": [
+            "黑色骑手"
+          ],
+          "destination": "chinese-movies",
+          "destination_confidence": 62,
+          "name": "黑色骑手 (2008)",
+          "reason": "Chinese characters alone are weak category evidence; confirm Chinese vs. foreign. Title candidates come from the containing folder and video filenames; year agrees in the source names.",
+          "title_confidence": 94
+        }
+      ],
+      "name": "黑色骑手 (2008)",
+      "path": "sources/quark/黑色骑手 (2008)",
+      "paths": [],
+      "review_type": "movie"
+    }
+  ],
+  "season_folders": {
+    "2": null,
+    "Extras": null,
+    "OVA": 0,
+    "S 05": 5,
+    "S3": 3,
+    "Season": null,
+    "Season 01": 1,
+    "Season 1": 1,
+    "Series 4": 4,
+    "Specials": 0,
+    "season02": 2,
+    "special": 0,
+    "第 3 季": 3,
+    "第2季": 2
+  }
+}
