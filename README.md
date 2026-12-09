@@ -13,6 +13,27 @@ review queue for you.
 It is the partner of **[Media Scout](https://github.com/willcai456/MediaScout)**:
 **Media Scout finds → Auto Organizer organizes → Emby plays.** Each app also works on its own.
 
+> 🆕 **New to all this?** Follow the **[from-scratch setup guide](docs/SETUP.md)**: it installs Emby, both
+> apps and a downloader, step by step. Using an AI assistant? Point it at [AGENTS.md](AGENTS.md).
+
+## ⚠️ What is NOT included — please read
+
+Auto Organizer only sorts files that are already on your Mac. It does **not** come with, and the authors do
+**not** provide:
+
+- **Any films, TV shows or other media**, and no download sources of any kind (no torrent sites, no share
+  links). Where your files come from is entirely your responsibility.
+- **Emby or Quark (夸克网盘).** Install them yourself from their official sites, under their own licences
+  and terms.
+- **Accounts, API keys or memberships** (Emby, Quark). You create and keep your own.
+- **Legal advice or permission.** Downloading or keeping copyrighted material without the rights holder's
+  permission is illegal in many countries. The optional Quark check controls the Quark app on your behalf
+  through macOS Accessibility, which may break Quark's terms of service.
+- **Any warranty.** The app moves and renames files (it never overwrites or deletes media, but mistakes in
+  your settings can still put files in the wrong place). Keep backups of anything that matters.
+
+Use Auto Organizer only for content you have the right to keep, and follow the law where you live.
+
 ## Features
 
 - **Automatic sorting.** Finished downloads are recognized and moved into your Emby movie and TV libraries
@@ -71,8 +92,7 @@ Tools/test.sh
 
 ## Disclaimer
 
-Auto Organizer only moves and renames files that are already on your Mac. You are responsible for making
-sure you have the right to the media you download and keep. Not affiliated with Emby or Quark.
+See **What is NOT included** above. Not affiliated with Emby or Quark.
 
 ## License
 
