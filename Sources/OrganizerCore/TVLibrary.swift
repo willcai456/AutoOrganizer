@@ -66,7 +66,7 @@ public struct TVLibraryIndex: Sendable {
     public static func build(config: AppConfig, includeEpisodes: Bool = true) -> TVLibraryIndex {
         var shows: [Show] = []
         var unreadable: [Destination] = []
-        for dest in config.tvDestinations {
+        for dest in config.uniqueFolders(config.tvDestinations) {
             guard (try? MediaFS.listing(dest.url)) != nil else { unreadable.append(dest); continue }
             for folder in MediaFS.childDirectories(dest.url).map({ dest.url.appendingPathComponent($0) }) {
                 let (key, year) = seriesKey(folder.lastPathComponent)

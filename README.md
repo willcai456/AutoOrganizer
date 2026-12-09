@@ -101,8 +101,13 @@ Nothing is preset. The app opens on **Settings** the first time:
 
 1. **Download sources:** press **Choose…** for the folder Quark downloads into, and **Add source folder** for
    any other folder of finished downloads (for example Media Scout's hand-off folder).
-2. **Emby libraries:** choose a folder for each of the six libraries
-   (Chinese / Foreign / Kids × Movies / TV Shows). These should be the folders your Emby libraries point to.
+2. **Emby libraries:** pick the layout that matches your Emby, then choose the folders your Emby libraries
+   point to:
+   - **Movies + TV Shows (2 libraries)**, the usual Emby setup: downloads are only sorted into movie or TV.
+   - **By category (6 libraries)**: Chinese / Foreign / Kids × Movies / TV Shows. Two slots may share a folder
+     (for example Kids Movies and Foreign Movies both pointing at one Movies folder).
+
+   Already using Emby? Keep your libraries as they are and choose the layout that fits.
 3. Optional: enter your Emby server URL and an API key (Emby → Settings → Advanced → API Keys).
 4. Press **Save**. Nothing is scanned or moved until every folder is set.
 

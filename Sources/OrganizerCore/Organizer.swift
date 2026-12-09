@@ -82,11 +82,23 @@ public final class Organizer: @unchecked Sendable {
         return result
     }
 
-    func guesses(for item: QueueItem, libraries: Libraries) -> [Guess] {
+    func categoryGuesses(for item: QueueItem, libraries: Libraries) -> [Guess] {
         switch item.reviewType {
         case .tv: return TVGuesser(config: config, library: libraries.tv).suggestions(for: item)
         case .movie:
             return MovieGuesser(config: config, library: libraries.movies, audioLanguages: { self.cachedAudioLanguages($0) }).suggestions(for: item)
+        }
+    }
+
+    /// Guesses mapped onto the configured layout. In the simple layout the category does not matter, so a
+    /// guess is never held back for an unsure category.
+    func guesses(for item: QueueItem, libraries: Libraries) -> [Guess] {
+        let kind: MediaKind = item.reviewType == .tv ? .tvShows : .movies
+        return categoryGuesses(for: item, libraries: libraries).map { g in
+            var g = g
+            g.destination = config.libraryID(forGuess: g.destination, kind: kind)
+            if config.layout == .simple { g.destinationConfidence = 100 }
+            return g
         }
     }
 

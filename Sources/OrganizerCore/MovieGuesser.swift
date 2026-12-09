@@ -261,7 +261,7 @@ public struct MovieLibraryIndex: Sendable {
 
     public static func build(config: AppConfig) -> MovieLibraryIndex {
         var index = MovieLibraryIndex()
-        for dest in config.movieDestinations {
+        for dest in config.uniqueFolders(config.movieDestinations) {
             for folder in MediaFS.childDirectories(dest.url) {
                 let (year, runs) = MovieGuesser.nameEvidence(folder)
                 index.entries.append(Entry(destination: dest, folderName: folder, year: year))

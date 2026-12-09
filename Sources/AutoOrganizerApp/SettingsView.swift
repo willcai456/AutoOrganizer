@@ -74,6 +74,14 @@ struct SettingsView: View {
                     .font(.caption).foregroundStyle(.secondary)
             }
             Section("Emby libraries") {
+                Picker("Library layout", selection: Binding(get: { draft.layout }, set: { draft.setLayout($0) })) {
+                    Text("Movies + TV Shows (2 libraries)").tag(LibraryLayout.simple)
+                    Text("By category: Chinese / Foreign / Kids (6 libraries)").tag(LibraryLayout.categories)
+                }
+                Text(draft.layout == .simple
+                     ? "Use this if your Emby has one Movies library and one TV Shows library. Downloads are only sorted into movie or TV."
+                     : "Each download is also sorted by category. Two slots of the same kind may share a folder (e.g. Kids Movies and Movies), but category guesses then still decide when to ask you.")
+                    .font(.caption).foregroundStyle(.secondary)
                 ForEach($draft.destinations) { $d in
                     LabeledContent(d.name) { PathField(title: d.name, path: $d.path) }
                 }

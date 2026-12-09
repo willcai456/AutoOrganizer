@@ -31,6 +31,14 @@ public struct SourceFolder: Codable, Sendable, Hashable, Identifiable {
     public var url: URL { URL(fileURLWithPath: path) }
 }
 
+/// How the Emby libraries are split.
+public enum LibraryLayout: String, Codable, Sendable, CaseIterable {
+    /// Six libraries: Chinese / Foreign / Kids × Movies / TV Shows. Downloads are sorted by category.
+    case categories
+    /// Two libraries: one Movies, one TV Shows. Only movie-or-TV matters; there is no category step.
+    case simple
+}
+
 public struct ScheduleConfig: Codable, Sendable, Hashable {
     public var enabled: Bool = true
     public var timeZone: String = TimeZone.current.identifier
@@ -67,6 +75,7 @@ public struct QuarkConfig: Codable, Sendable, Hashable {
 public struct AppConfig: Codable, Sendable, Hashable {
     public var sources: [SourceFolder]
     public var destinations: [Destination]
+    public var layout: LibraryLayout = .categories
     public var embyURL: String = "http://127.0.0.1:8096"
     /// Emby → Settings → Advanced → API Keys. Lets the Quark check compare share names with every
     /// title Emby knows (original titles, other languages, TMDb/IMDb IDs). Empty = folder names only.
@@ -110,6 +119,45 @@ public struct AppConfig: Codable, Sendable, Hashable {
                 Destination(id: "kids-tv", name: "Kids TV Shows", kind: .tvShows, group: "Kids", path: ""),
             ]
         )
+    }
+
+    /// The library slots for a layout, all without folders.
+    public static func libraries(for layout: LibraryLayout) -> [Destination] {
+        switch layout {
+        case .categories: return starter.destinations
+        case .simple: return [
+            Destination(id: "movies", name: "Movies", kind: .movies, group: "All", path: ""),
+            Destination(id: "tv", name: "TV Shows", kind: .tvShows, group: "All", path: ""),
+        ]
+        }
+    }
+
+    /// Switches the library layout, carrying folders over where it can: simple → categories puts the Movies
+    /// folder in every movie slot and the TV folder in every TV slot; categories → simple keeps the first
+    /// folder chosen for each kind.
+    public mutating func setLayout(_ new: LibraryLayout) {
+        guard new != layout else { return }
+        let old = destinations
+        func firstPath(_ kind: MediaKind) -> String { old.first { $0.kind == kind && !$0.path.isEmpty }?.path ?? "" }
+        destinations = Self.libraries(for: new).map { var d = $0; d.path = firstPath(d.kind); return d }
+        layout = new
+    }
+
+    /// Maps a guesser's library id onto this layout. The guessers always think in categories
+    /// ("kids-tv", "foreign-movies"…); in the simple layout those become the one library of that kind.
+    public func libraryID(forGuess id: String, kind: MediaKind) -> String {
+        if destination(id: id) != nil { return id }
+        return destinations.first { $0.kind == kind }?.id ?? id
+    }
+
+    /// Library slots with each folder listed once. Several slots may share a folder (one big TV library used
+    /// for Chinese, Foreign and Kids); indexing it once keeps a show from looking like it is in two categories.
+    public func uniqueFolders(_ list: [Destination]) -> [Destination] {
+        var seen = Set<String>()
+        return list.filter { d in
+            let key = URL(fileURLWithPath: (d.path as NSString).expandingTildeInPath).standardizedFileURL.path
+            return seen.insert(key).inserted
+        }
     }
 
     /// True until every source and library has a folder. Scans and Quark checks do nothing until then.
@@ -158,6 +206,11 @@ extension AppConfig {
             out.append("Choose a folder for the \(d.name) library.")
         }
         if Set(sources.map(\.id)).count != sources.count { out.append("Two download sources share an id.") }
+        for m in uniqueFolders(movieDestinations) where set(m.path) {
+            for t in uniqueFolders(tvDestinations) where set(t.path) && (inside(norm(m.path), norm(t.path)) || inside(norm(t.path), norm(m.path))) {
+                out.append("The \(m.name) and \(t.name) libraries are the same folder or inside each other. Movies and TV shows need separate folders.")
+            }
+        }
         for (i, a) in sources.enumerated() where set(a.path) {
             for b in sources[(i + 1)...] where set(b.path) && (inside(norm(a.path), norm(b.path)) || inside(norm(b.path), norm(a.path))) {
                 out.append("“\(a.name)” and “\(b.name)” are the same folder or inside each other.")
@@ -230,11 +283,12 @@ extension QuarkConfig {
 }
 
 extension AppConfig {
-    enum CodingKeys: String, CodingKey { case sources, destinations, embyURL, embyAPIKey, ffprobePath, autoOrganizeThreshold, downloadSettleMinutes, schedule, quark, web }
+    enum CodingKeys: String, CodingKey { case sources, destinations, layout, embyURL, embyAPIKey, ffprobePath, autoOrganizeThreshold, downloadSettleMinutes, schedule, quark, web }
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         let d = AppConfig.starter
         self.init(sources: c.value(.sources, d.sources), destinations: c.value(.destinations, d.destinations))
+        layout = c.value(.layout, LibraryLayout.categories)
         embyURL = c.value(.embyURL, d.embyURL)
         embyAPIKey = c.value(.embyAPIKey, d.embyAPIKey)
         ffprobePath = (try? c.decodeIfPresent(String.self, forKey: .ffprobePath)) ?? nil
